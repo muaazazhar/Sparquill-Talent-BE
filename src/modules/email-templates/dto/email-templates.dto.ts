@@ -24,20 +24,20 @@ export class CreateEmailTemplateDto {
   @MaxLength(100)
   slug!: string;
 
-  @ApiProperty({ example: 'Welcome to NovaHire, {{firstName}}!' })
+  @ApiProperty({ example: 'Welcome to Sparquill Talent, {{firstName}}!' })
   @IsString()
   @IsNotEmpty()
   @MaxLength(255)
   subject!: string;
 
   @ApiProperty({
-    example: '<p>Hi {{firstName}}, welcome to NovaHire.</p>',
+    example: '<p>Hi {{firstName}}, welcome to Sparquill Talent.</p>',
   })
   @IsString()
   @IsNotEmpty()
   bodyHtml!: string;
 
-  @ApiPropertyOptional({ example: 'Hi {{firstName}}, welcome to NovaHire.' })
+  @ApiPropertyOptional({ example: 'Hi {{firstName}}, welcome to Sparquill Talent.' })
   @IsOptional()
   @IsString()
   bodyText?: string;

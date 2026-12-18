@@ -139,7 +139,7 @@ const STATUS_FLOW: ApplicationStatus[] = [
 ];
 
 async function main() {
-  console.log('🌱 Seeding NovaHire database (deterministic)...');
+  console.log('🌱 Seeding Sparquill Talent database (deterministic)...');
 
   // Clean in dependency order
   const tables = [
@@ -204,10 +204,10 @@ async function main() {
   // 1 Admin
   const admin = await prisma.user.create({
     data: {
-      email: 'admin@novahire.app',
+      email: 'admin@talent.sparquill.com',
       passwordHash: adminHash,
       isDemo: true, // published on the portfolio: read-only
-      firstName: 'Nova',
+      firstName: 'Talent',
       lastName: 'Admin',
       roleId: adminRole.id,
       status: 'ACTIVE',
@@ -257,7 +257,7 @@ async function main() {
     const lastName = LAST_NAMES[i];
     const user = await prisma.user.create({
       data: {
-        email: `recruiter${i + 1}@novahire.app`,
+        email: `recruiter${i + 1}@talent.sparquill.com`,
         passwordHash,
         isDemo: true, // seeded logins share a published password: read-only
         firstName,
@@ -290,7 +290,7 @@ async function main() {
     const lastName = LAST_NAMES[(i * 3) % LAST_NAMES.length];
     const user = await prisma.user.create({
       data: {
-        email: `candidate${i + 1}@novahire.app`,
+        email: `candidate${i + 1}@talent.sparquill.com`,
         passwordHash,
         isDemo: true, // seeded logins share a published password: read-only
         firstName,
@@ -551,7 +551,7 @@ async function main() {
         status,
         scheduledAt: status === 'SCHEDULED' ? daysFromNow(1 + (i % 21)) : daysAgo(1 + (i % 30)),
         durationMins: pick([30, 45, 60, 90]),
-        meetingUrl: 'https://meet.novahire.app/' + slugify(`interview-${i}`),
+        meetingUrl: 'https://meet.sparquill.com/' + slugify(`interview-${i}`),
         notes: 'Prepare system design discussion.',
         feedback: status === 'COMPLETED' ? 'Strong technical skills, good culture fit.' : null,
         rating: status === 'COMPLETED' ? 3 + Math.floor(rand() * 3) : null,
@@ -615,7 +615,7 @@ async function main() {
           'Job match found',
           'Offer extended',
         ]),
-        body: 'You have a new update on NovaHire. Open the app to review details.',
+        body: 'You have a new update on Sparquill Talent. Open the app to review details.',
         data: { seedIndex: i },
         isRead: i % 3 === 0,
         readAt: i % 3 === 0 ? daysAgo(i % 10) : null,
@@ -646,9 +646,9 @@ async function main() {
     {
       name: 'Welcome Email',
       slug: 'welcome',
-      subject: 'Welcome to NovaHire, {{firstName}}!',
-      bodyHtml: '<p>Hi {{firstName}},</p><p>Welcome to NovaHire.</p>',
-      bodyText: 'Hi {{firstName}}, Welcome to NovaHire.',
+      subject: 'Welcome to Sparquill Talent, {{firstName}}!',
+      bodyHtml: '<p>Hi {{firstName}},</p><p>Welcome to Sparquill Talent.</p>',
+      bodyText: 'Hi {{firstName}}, Welcome to Sparquill Talent.',
       variables: ['firstName'],
     },
     {
@@ -701,8 +701,8 @@ async function main() {
   // System settings
   await prisma.systemSetting.createMany({
     data: [
-      { key: 'platform.name', value: 'NovaHire', group: 'general' },
-      { key: 'platform.support_email', value: 'support@novahire.app', group: 'general' },
+      { key: 'platform.name', value: 'Sparquill Talent', group: 'general' },
+      { key: 'platform.support_email', value: 'admin@sparquill.com', group: 'general' },
       { key: 'ats.default_stages', value: DEFAULT_ATS_STAGES, group: 'ats' },
       { key: 'ai.enabled', value: true, group: 'ai' },
       { key: 'uploads.max_mb', value: 10, group: 'uploads' },
@@ -798,9 +798,9 @@ async function main() {
 
   console.log('✅ Seed complete');
   console.log('────────────────────────────────────');
-  console.log('Admin:      admin@novahire.app / Admin123!');
-  console.log('Recruiter:  recruiter1@novahire.app / Password123!');
-  console.log('Candidate:  candidate1@novahire.app / Password123!');
+  console.log('Admin:      admin@talent.sparquill.com / Admin123!');
+  console.log('Recruiter:  recruiter1@talent.sparquill.com / Password123!');
+  console.log('Candidate:  candidate1@talent.sparquill.com / Password123!');
   console.log('────────────────────────────────────');
   console.log(`Users: ${totalUsers} | Companies: 20 | Jobs: 100 | Applications: ${applications.length}`);
   console.log(`Interviews: 100 | Messages: 100 | Notifications: 200 | Skills: ${skills.length}`);

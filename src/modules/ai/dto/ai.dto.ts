@@ -161,7 +161,7 @@ export class StructuredJobDto {
   @IsString()
   location?: string;
 
-  @ApiPropertyOptional({ example: 'NovaHire' })
+  @ApiPropertyOptional({ example: 'Sparquill Talent' })
   @IsOptional()
   @IsString()
   companyName?: string;
@@ -217,7 +217,7 @@ export class GenerateJobDescriptionDto {
   @IsString({ each: true })
   requirements?: string[];
 
-  @ApiPropertyOptional({ example: 'NovaHire' })
+  @ApiPropertyOptional({ example: 'Sparquill Talent' })
   @IsOptional()
   @IsString()
   companyName?: string;

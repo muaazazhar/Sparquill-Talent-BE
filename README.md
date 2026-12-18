@@ -1,4 +1,4 @@
-# NovaHire Backend
+# Sparquill Talent Backend
 
 Production-ready ATS and hiring platform API built with NestJS, PostgreSQL, Prisma, JWT, Socket.IO, and a configurable AI layer.
 
@@ -72,9 +72,9 @@ npm run start:dev
 
 | Role | Email | Password |
 |------|-------|----------|
-| Admin | `admin@novahire.app` | `Admin123!` |
-| Recruiter | `recruiter1@novahire.app` | `Password123!` |
-| Candidate | `candidate1@novahire.app` | `Password123!` |
+| Admin | `admin@talent.sparquill.com` | `Admin123!` |
+| Recruiter | `recruiter1@talent.sparquill.com` | `Password123!` |
+| Candidate | `candidate1@talent.sparquill.com` | `Password123!` |
 
 Seed volume (deterministic):
 
@@ -141,7 +141,7 @@ See `.env.example`. Required:
 Email (recommended):
 
 - `RESEND_API_KEY`
-- `RESEND_FROM` — default `NovaHire <onboarding@resend.dev>` until your domain is verified in Resend
+- `RESEND_FROM` — default `Sparquill Talent <onboarding@resend.dev>` until your domain is verified in Resend
 
 Validated on boot via `class-validator`.
 
@@ -156,8 +156,8 @@ docker compose up --build
 API-only image:
 
 ```bash
-docker build -t novahire-api .
-docker run --env-file .env -p 3000:3000 novahire-api
+docker build -t sparquill-talent-api .
+docker run --env-file .env -p 3000:3000 sparquill-talent-api
 ```
 
 ## Railway
@@ -171,7 +171,7 @@ Health check path: `/api/v1/health`
 
 ## Postman
 
-Import `postman/NovaHire.postman_collection.json`.
+Import `postman/Sparquill Talent.postman_collection.json`.
 
 Login requests store `accessToken` / `refreshToken` collection variables.
 

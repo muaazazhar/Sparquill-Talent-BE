@@ -16,18 +16,18 @@ export const DEFAULT_EMAIL_TEMPLATES: EmailTemplateSeed[] = [
   {
     name: 'Welcome Email',
     slug: 'welcome',
-    subject: 'Welcome to NovaHire, {{firstName}}!',
+    subject: 'Welcome to Sparquill Talent, {{firstName}}!',
     bodyHtml:
-      '<p>Hi {{firstName}},</p><p>Welcome to NovaHire. Your account ({{email}}) is ready.</p>',
+      '<p>Hi {{firstName}},</p><p>Welcome to Sparquill Talent. Your account ({{email}}) is ready.</p>',
     bodyText:
-      'Hi {{firstName}}, Welcome to NovaHire. Your account ({{email}}) is ready.',
+      'Hi {{firstName}}, Welcome to Sparquill Talent. Your account ({{email}}) is ready.',
     variables: ['firstName', 'email'],
     isActive: true,
   },
   {
     name: 'Email Verification',
     slug: 'email-verification',
-    subject: 'Verify your NovaHire email',
+    subject: 'Verify your Sparquill Talent email',
     bodyHtml:
       '<p>Hi {{firstName}},</p><p>Please verify your email by visiting <a href="{{verifyUrl}}">{{verifyUrl}}</a>.</p>',
     bodyText:
@@ -38,7 +38,7 @@ export const DEFAULT_EMAIL_TEMPLATES: EmailTemplateSeed[] = [
   {
     name: 'Password Reset',
     slug: 'password-reset',
-    subject: 'Reset your NovaHire password',
+    subject: 'Reset your Sparquill Talent password',
     bodyHtml:
       '<p>Hi {{firstName}},</p><p>Reset your password here: <a href="{{resetUrl}}">{{resetUrl}}</a>.</p>',
     bodyText: 'Hi {{firstName}}, Reset your password here: {{resetUrl}}.',

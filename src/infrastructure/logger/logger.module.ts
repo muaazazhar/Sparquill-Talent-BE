@@ -9,7 +9,7 @@ export const createLoggerModule = (nodeEnv: string) =>
         format: winston.format.combine(
           winston.format.timestamp(),
           winston.format.ms(),
-          nestWinstonModuleUtilities.format.nestLike('NovaHire', {
+          nestWinstonModuleUtilities.format.nestLike('Sparquill Talent', {
             colors: true,
             prettyPrint: true,
           }),

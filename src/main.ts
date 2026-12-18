@@ -45,7 +45,7 @@ async function bootstrap() {
   app.useStaticAssets(join(process.cwd(), 'uploads'), { prefix: '/uploads' });
 
   const swaggerConfig = new DocumentBuilder()
-    .setTitle('NovaHire API')
+    .setTitle('Sparquill Talent API')
     .setDescription(
       'Production ATS & hiring platform API — authentication, jobs, applications, interviews, messaging, AI, analytics.',
     )
@@ -87,7 +87,7 @@ async function bootstrap() {
 
   await app.listen(port);
   const logger = app.get(WINSTON_MODULE_NEST_PROVIDER);
-  logger.log(`NovaHire API running on http://localhost:${port}`, 'Bootstrap');
+  logger.log(`Sparquill Talent API running on http://localhost:${port}`, 'Bootstrap');
   logger.log(`Swagger docs at http://localhost:${port}/docs`, 'Bootstrap');
 }
 

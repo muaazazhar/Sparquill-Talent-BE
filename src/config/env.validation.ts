@@ -94,7 +94,7 @@ export class EnvironmentVariables {
 
   @IsString()
   @IsOptional()
-  RESEND_FROM: string = 'NovaHire <onboarding@resend.dev>';
+  RESEND_FROM: string = 'Sparquill Talent <onboarding@resend.dev>';
 
   @IsString()
   @IsOptional()
@@ -114,7 +114,7 @@ export class EnvironmentVariables {
 
   @IsString()
   @IsOptional()
-  SMTP_FROM: string = 'NovaHire <noreply@novahire.app>';
+  SMTP_FROM: string = 'Sparquill Talent <noreply@sparquill.com>';
 
   @IsUrl({ require_tld: false })
   @IsOptional()

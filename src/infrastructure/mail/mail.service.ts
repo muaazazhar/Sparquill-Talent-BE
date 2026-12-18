@@ -24,7 +24,7 @@ export class MailService {
     const apiKey = this.config.get<string>('resend.apiKey');
     this.from =
       this.config.get<string>('resend.from') ||
-      'NovaHire <onboarding@resend.dev>';
+      'Sparquill Talent <onboarding@resend.dev>';
     this.resend = apiKey ? new Resend(apiKey) : null;
 
     if (!apiKey) {

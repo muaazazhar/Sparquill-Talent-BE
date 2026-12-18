@@ -24,14 +24,14 @@ export default () => ({
     from:
       process.env.RESEND_FROM ||
       process.env.SMTP_FROM ||
-      'NovaHire <onboarding@resend.dev>',
+      'Sparquill Talent <onboarding@resend.dev>',
   },
   smtp: {
     host: process.env.SMTP_HOST,
     port: parseInt(process.env.SMTP_PORT || '587', 10),
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
-    from: process.env.SMTP_FROM || 'NovaHire <noreply@novahire.app>',
+    from: process.env.SMTP_FROM || 'Sparquill Talent <noreply@sparquill.com>',
   },
   appUrl: process.env.APP_URL || 'http://localhost:3000',
   frontendUrl: process.env.FRONTEND_URL || 'http://localhost:3001',

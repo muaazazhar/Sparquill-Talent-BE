@@ -46,7 +46,7 @@ export class RegisterDto {
 }
 
 export class LoginDto {
-  @ApiProperty({ example: 'admin@novahire.app' })
+  @ApiProperty({ example: 'admin@talent.sparquill.com' })
   @IsEmail()
   email!: string;
 

@@ -22,7 +22,7 @@ export class HealthController {
 
     return {
       status: database === 'up' ? 'ok' : 'degraded',
-      service: 'novahire-api',
+      service: 'sparquill-talent-api',
       database,
       timestamp: new Date().toISOString(),
     };

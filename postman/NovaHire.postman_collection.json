@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "NovaHire API",
-    "description": "NovaHire ATS & hiring platform backend",
+    "name": "Sparquill Talent API",
+    "description": "Sparquill Talent ATS & hiring platform backend",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -46,7 +46,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"admin@novahire.app\",\n  \"password\": \"Admin123!\"\n}"
+              "raw": "{\n  \"email\": \"admin@talent.sparquill.com\",\n  \"password\": \"Admin123!\"\n}"
             },
             "url": "{{baseUrl}}/auth/login"
           }
@@ -58,7 +58,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"recruiter1@novahire.app\",\n  \"password\": \"Password123!\"\n}"
+              "raw": "{\n  \"email\": \"recruiter1@talent.sparquill.com\",\n  \"password\": \"Password123!\"\n}"
             },
             "url": "{{baseUrl}}/auth/login"
           }
@@ -70,7 +70,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"candidate1@novahire.app\",\n  \"password\": \"Password123!\"\n}"
+              "raw": "{\n  \"email\": \"candidate1@talent.sparquill.com\",\n  \"password\": \"Password123!\"\n}"
             },
             "url": "{{baseUrl}}/auth/login"
           }
@@ -102,7 +102,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"candidate1@novahire.app\"\n}"
+              "raw": "{\n  \"email\": \"candidate1@talent.sparquill.com\"\n}"
             },
             "url": "{{baseUrl}}/auth/forgot-password"
           }

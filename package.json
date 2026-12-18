@@ -1,8 +1,8 @@
 {
-  "name": "novahire-be",
+  "name": "sparquill-talent-be",
   "version": "1.0.0",
-  "description": "NovaHire — production ATS & hiring platform backend",
-  "author": "NovaHire",
+  "description": "Sparquill Talent API",
+  "author": "Sparquill Talent",
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
