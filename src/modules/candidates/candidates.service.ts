@@ -214,7 +214,7 @@ export class CandidatesService {
     };
   }
 
-  /** Shape response for NovaHire-FE CandidateProfile contract */
+  /** Shape response for Sparquill-Talent-FE CandidateProfile contract */
   private toFrontendProfile(
     candidate: {
       summary: string | null;

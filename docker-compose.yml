@@ -6,7 +6,7 @@ services:
     env_file:
       - .env
     environment:
-      DATABASE_URL: postgresql://novahire:novahire@postgres:5432/novahire?schema=public
+      DATABASE_URL: postgresql://sparquill_talent:sparquill_talent@postgres:5432/sparquill_talent?schema=public
       REDIS_HOST: redis
       REDIS_PORT: 6379
     volumes:
@@ -22,15 +22,15 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: novahire
-      POSTGRES_PASSWORD: novahire
-      POSTGRES_DB: novahire
+      POSTGRES_USER: sparquill_talent
+      POSTGRES_PASSWORD: sparquill_talent
+      POSTGRES_DB: sparquill_talent
     ports:
       - '5432:5432'
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U novahire -d novahire']
+      test: ['CMD-SHELL', 'pg_isready -U sparquill_talent -d sparquill_talent']
       interval: 5s
       timeout: 5s
       retries: 10
