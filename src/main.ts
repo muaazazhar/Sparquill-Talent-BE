@@ -42,7 +42,15 @@ async function bootstrap() {
     }),
   );
 
-  app.useStaticAssets(join(process.cwd(), 'uploads'), { prefix: '/uploads' });
+  // User uploads are served from the app origin, so never let the browser
+  // render or sniff them as HTML/script. Force download and disable sniffing.
+  app.useStaticAssets(join(process.cwd(), 'uploads'), {
+    prefix: '/uploads',
+    setHeaders: (res) => {
+      res.setHeader('Content-Disposition', 'attachment');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+    },
+  });
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle('Sparquill Talent API')

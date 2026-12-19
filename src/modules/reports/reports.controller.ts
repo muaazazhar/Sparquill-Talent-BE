@@ -38,16 +38,22 @@ export class ReportsController {
   @Roles(RoleSlug.ADMIN, RoleSlug.RECRUITER)
   @RequirePermissions(PermissionSlug.REPORTS_READ)
   @ApiOperation({ summary: 'List saved reports' })
-  findAll(@Query() query: ListReportsDto) {
-    return this.reportsService.findAll(query);
+  findAll(
+    @Query() query: ListReportsDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.reportsService.findAll(query, user);
   }
 
   @Get(':id')
   @Roles(RoleSlug.ADMIN, RoleSlug.RECRUITER)
   @RequirePermissions(PermissionSlug.REPORTS_READ)
   @ApiOperation({ summary: 'Get a saved report by id' })
-  findOne(@Param('id', ParseUUIDPipe) id: string) {
-    return this.reportsService.findOne(id);
+  findOne(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.reportsService.findOne(id, user);
   }
 
   @Delete(':id')
@@ -55,7 +61,10 @@ export class ReportsController {
   @RequirePermissions(PermissionSlug.REPORTS_WRITE)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Delete a saved report' })
-  remove(@Param('id', ParseUUIDPipe) id: string) {
-    return this.reportsService.remove(id);
+  remove(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.reportsService.remove(id, user);
   }
 }

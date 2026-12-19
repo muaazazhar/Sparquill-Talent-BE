@@ -51,10 +51,13 @@ export class GlobalExceptionFilter implements ExceptionFilter {
           message = 'Foreign key constraint failed';
           break;
         default:
-          message = exception.message;
+          // Don't surface raw Prisma/DB internals to the client.
+          message = 'Database request failed';
+          this.logger.error(exception.message, exception.stack);
       }
     } else if (exception instanceof Error) {
-      message = exception.message;
+      // Unexpected error: log the detail, return a generic message so internal
+      // details (stack, library errors) never reach the client.
       this.logger.error(exception.message, exception.stack);
     }
 

@@ -1,6 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { ApplicationStatus, JobStatus, Prisma } from '@prisma/client';
 import { buildPaginatedResult } from '../../common/dto/pagination.dto';
+import { RoleSlug } from '../../common/enums';
+import type { AuthenticatedUser } from '../../common/interfaces';
 import { PrismaService } from '../../infrastructure/database/prisma.service';
 import {
   GenerateReportDto,
@@ -39,12 +41,17 @@ export class ReportsService {
     return report;
   }
 
-  async findAll(query: ListReportsDto) {
+  async findAll(query: ListReportsDto, actor?: AuthenticatedUser) {
     const page = query.page ?? 1;
     const limit = query.limit ?? 20;
     const skip = (page - 1) * limit;
 
+    // A recruiter may only see reports they generated; admins see all. Reports
+    // hold a company's hiring analytics, so they must not leak across accounts.
     const where: Prisma.ReportWhereInput = {
+      ...(actor && actor.role !== RoleSlug.ADMIN
+        ? { generatedBy: actor.id }
+        : {}),
       ...(query.type && { type: query.type }),
       ...(query.search && {
         OR: [
@@ -73,14 +80,23 @@ export class ReportsService {
     return buildPaginatedResult(data, total, page, limit);
   }
 
-  async findOne(id: string) {
+  async findOne(id: string, actor?: AuthenticatedUser) {
     const report = await this.prisma.report.findUnique({ where: { id } });
     if (!report) throw new NotFoundException('Report not found');
+    // Non-admins may only reach their own reports; report "not found" rather
+    // than "forbidden" so a recruiter can't probe for others' report ids.
+    if (
+      actor &&
+      actor.role !== RoleSlug.ADMIN &&
+      report.generatedBy !== actor.id
+    ) {
+      throw new NotFoundException('Report not found');
+    }
     return report;
   }
 
-  async remove(id: string) {
-    await this.findOne(id);
+  async remove(id: string, actor?: AuthenticatedUser) {
+    await this.findOne(id, actor);
     await this.prisma.report.delete({ where: { id } });
     return { message: 'Report deleted successfully', id };
   }

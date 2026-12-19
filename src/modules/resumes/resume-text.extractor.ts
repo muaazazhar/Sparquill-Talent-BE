@@ -2,11 +2,14 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { promises as fs } from 'fs';
 import * as path from 'path';
 import mammoth from 'mammoth';
-// pdf-parse has no stable ESM default in all versions
+// pdf-parse v2 exports a PDFParse class (the old default-function call throws
+// "pdfParse is not a function").
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const pdfParse = require('pdf-parse') as (
-  data: Buffer,
-) => Promise<{ text: string }>;
+const { PDFParse } = require('pdf-parse') as {
+  PDFParse: new (options: { data: Buffer }) => {
+    getText(): Promise<{ text: string }>;
+  };
+};
 
 @Injectable()
 export class ResumeTextExtractor {
@@ -36,7 +39,7 @@ export class ResumeTextExtractor {
       normalizedMime.includes('pdf') ||
       ext === '.pdf'
     ) {
-      const result = await pdfParse(buffer);
+      const result = await new PDFParse({ data: buffer }).getText();
       const text = result.text?.trim() ?? '';
       if (text.length < 20) {
         throw new BadRequestException(

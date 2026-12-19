@@ -452,10 +452,17 @@ export class ResumesService {
 
   private validateFile(file: Express.Multer.File) {
     const ext = this.getExtension(file.originalname);
-    const mimeOk = ALLOWED_MIME_TYPES.has(file.mimetype);
     const extOk = ALLOWED_EXTENSIONS.has(ext);
+    // The stored file keeps this extension and is served statically, so the
+    // extension is what decides whether it renders (e.g. .html as script). It
+    // must always be in the allowlist. The mimetype is attacker-controlled, so
+    // accept a generic/empty one but reject any other that is not allowlisted.
+    const mimeOk =
+      !file.mimetype ||
+      file.mimetype === 'application/octet-stream' ||
+      ALLOWED_MIME_TYPES.has(file.mimetype);
 
-    if (!mimeOk && !extOk) {
+    if (!extOk || !mimeOk) {
       throw new BadRequestException(
         'Only PDF, DOC, DOCX, and TXT resume files are allowed',
       );

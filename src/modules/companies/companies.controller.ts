@@ -44,8 +44,8 @@ export class CompaniesController {
   @Roles(RoleSlug.ADMIN, RoleSlug.RECRUITER)
   @RequirePermissions(PermissionSlug.COMPANIES_WRITE)
   @ApiOperation({ summary: 'Create a company' })
-  create(@Body() dto: CreateCompanyDto) {
-    return this.companiesService.create(dto);
+  create(@Body() dto: CreateCompanyDto, @CurrentUser() user: AuthenticatedUser) {
+    return this.companiesService.create(dto, user);
   }
 
   @Public()

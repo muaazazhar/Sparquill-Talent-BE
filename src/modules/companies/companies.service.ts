@@ -19,8 +19,13 @@ import {
 export class CompaniesService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(dto: CreateCompanyDto) {
+  async create(dto: CreateCompanyDto, actor?: AuthenticatedUser) {
     const slug = await this.ensureUniqueSlug(dto.slug || this.slugify(dto.name));
+
+    // Only admins may mark a company verified. A recruiter creating their own
+    // company must not be able to hand it a verification badge.
+    const isVerified =
+      actor?.role === RoleSlug.ADMIN ? dto.isVerified ?? false : false;
 
     return this.prisma.company.create({
       data: {
@@ -36,7 +41,7 @@ export class CompaniesService {
         city: dto.city,
         country: dto.country,
         linkedinUrl: dto.linkedinUrl,
-        isVerified: dto.isVerified ?? false,
+        isVerified,
       },
     });
   }
